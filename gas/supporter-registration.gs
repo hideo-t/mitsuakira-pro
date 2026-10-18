@@ -1414,6 +1414,22 @@ function getEventById(eventId) {
   return null;
 }
 
+// 公開一覧の分類専用。日本時間の公演翌々日 00:00 に過去公演へ移す。
+// 予約期限・受付可否の判定には使用しない。
+function getEventArchiveAt_(value) {
+  const day = value instanceof Date
+    ? (isNaN(value.getTime()) ? '' : Utilities.formatDate(value, 'Asia/Tokyo', 'yyyy-MM-dd'))
+    : String(value == null ? '' : value).trim();
+  const match = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(day);
+  if (!match) return NaN;
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const date = Number(match[3]);
+  const calendarDay = new Date(Date.UTC(year, month, date));
+  if (calendarDay.getUTCFullYear() !== year || calendarDay.getUTCMonth() !== month || calendarDay.getUTCDate() !== date) return NaN;
+  return Date.UTC(year, month, date + 2) - 9 * 60 * 60 * 1000;
+}
+
 function getPublicEvents() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const sheet = ss.getSheetByName(SHEET_EVENTS);
@@ -1426,8 +1442,8 @@ function getPublicEvents() {
   for (let i = 1; i < data.length; i++) {
     const status = data[i][18];
     if (status === 'open' || status === 'full' || status === 'published' || status === 'inquiry') {
-      const eventDate = new Date(data[i][3]);
-      if (eventDate >= now) {
+      const archiveAt = getEventArchiveAt_(data[i][3]);
+      if (now.getTime() < archiveAt) {
         events.push({
           event_id: data[i][0],
           title: data[i][1],
@@ -1457,7 +1473,7 @@ function getPublicEvents() {
   return events;
 }
 
-// 開催日が過ぎたイベントを新しい順に返す。draft は下書きなので出さない。
+// 日本時間の公演翌々日になったイベントを新しい順に返す。draft は出さない。
 // 申し込みには使わないので、料金や残席などの申し込み系の列は返さない。
 function getPastEvents() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
@@ -1466,14 +1482,13 @@ function getPastEvents() {
 
   const data = sheet.getDataRange().getValues();
   const events = [];
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const now = new Date();
 
   for (let i = 1; i < data.length; i++) {
     const status = data[i][18];
     if (!status || status === 'draft') continue;
-    const eventDate = new Date(data[i][3]);
-    if (isNaN(eventDate) || eventDate >= today) continue;
+    const archiveAt = getEventArchiveAt_(data[i][3]);
+    if (isNaN(archiveAt) || now.getTime() < archiveAt) continue;
 
     events.push({
       event_id: data[i][0],

@@ -4,6 +4,7 @@
   "private": true,
   "description": "三晶プロダクション 公式サイト。静的HTMLとGoogle Apps Scriptで動く。",
   "scripts": {
+    "test": "node --test tests/event-archive.test.cjs",
     "gas:login": "clasp login",
     "gas:pull": "clasp pull",
     "gas:push": "clasp push -f",
