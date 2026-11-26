@@ -627,6 +627,178 @@
     font-family: var(--serif);
   }
 
+  /* ---------- Opening party (開幕の宴) ---------- */
+  .enkai {
+    background: var(--color-base);
+    border-top: 8px solid var(--color-hi);
+  }
+
+  .enkai-badge {
+    display: inline-block;
+    background: var(--color-edo);
+    color: var(--color-base);
+    padding: 6px 16px;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    margin-bottom: 20px;
+  }
+
+  .enkai-title {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(32px, 6vw, 60px);
+    color: var(--color-hi);
+    line-height: 1.3;
+    margin-bottom: 40px;
+    letter-spacing: 0.04em;
+  }
+
+  .enkai-title small {
+    display: block;
+    font-size: 0.4em;
+    color: var(--color-edo);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .enkai-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .enkai-greeting h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--color-edo);
+    margin-bottom: 16px;
+  }
+
+  .enkai-greeting h3 span {
+    font-size: 15px;
+    color: var(--color-sumi-light);
+    margin-left: 12px;
+  }
+
+  .enkai-greeting p {
+    font-family: var(--serif);
+    line-height: 2;
+    color: var(--color-sumi);
+  }
+
+  .enkai-detail {
+    background: var(--color-base-deep);
+    border-left: 4px solid var(--color-hi);
+    padding: 32px;
+  }
+
+  .enkai-date {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(24px, 3.4vw, 34px);
+    color: var(--color-edo);
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .enkai-detail dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 20px;
+    font-family: var(--serif);
+    margin-bottom: 24px;
+  }
+
+  .enkai-detail dt {
+    color: var(--color-hi);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .enkai-detail dd a {
+    color: var(--color-edo);
+    word-break: break-all;
+  }
+
+  .enkai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- Logo design contest ---------- */
+  .logo-contest {
+    background: var(--color-base-deep);
+  }
+
+  .logo-contest-lead {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--color-hi);
+    margin-bottom: 16px;
+  }
+
+  .logo-contest-intro {
+    font-family: var(--serif);
+    line-height: 2;
+    color: var(--color-sumi);
+    max-width: 760px;
+    margin-bottom: 40px;
+  }
+
+  .logo-contest-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--serif);
+    background: var(--color-base);
+    margin-bottom: 32px;
+  }
+
+  .logo-contest-table th,
+  .logo-contest-table td {
+    border-bottom: 1px solid rgba(26, 40, 64, 0.12);
+    padding: 16px 20px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.8;
+  }
+
+  .logo-contest-table th {
+    width: 9em;
+    color: var(--color-hi);
+    white-space: nowrap;
+  }
+
+  .logo-contest-table a {
+    color: var(--color-edo);
+    word-break: break-all;
+  }
+
+  .logo-contest-table .prize {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--color-gold);
+  }
+
+  .logo-contest-notes {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--color-sumi-light);
+    padding-left: 1.2em;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 760px) {
+    .enkai-grid { grid-template-columns: 1fr; gap: 32px; }
+    .enkai-detail { padding: 24px; }
+    .logo-contest-table th,
+    .logo-contest-table td { display: block; width: auto; }
+    .logo-contest-table th { border-bottom: none; padding-bottom: 0; }
+  }
+
   /* ---------- Schedule (Coming Soon) ---------- */
   .placeholder {
     text-align: center;
@@ -2232,6 +2404,7 @@
         <li><a href="#profile" class="ja-only">円左衛門</a><a href="#profile" class="en-only">Master</a></li>
         <li><a href="#events" class="ja-only">イベント</a><a href="#events" class="en-only">Events</a></li>
         <li><a href="#contest" class="ja-only">コンテスト</a><a href="#contest" class="en-only">Contest</a></li>
+        <li><a href="#logo-contest" class="ja-only">ロゴ募集</a><a href="#logo-contest" class="en-only">Logo</a></li>
         <li><a href="#dojo" class="ja-only">道場</a><a href="#dojo" class="en-only">Dojo</a></li>
         <li><a href="#supporter" class="ja-only">サポーター</a><a href="#supporter" class="en-only">Supporter</a></li>
         <li><a href="#contact" class="ja-only">お問い合わせ</a><a href="#contact" class="en-only">Contact</a></li>
@@ -2283,6 +2456,72 @@
     </div>
   </div>
   <div class="scroll-indicator">SCROLL</div>
+</section>
+
+<!-- ============ OPENING PARTY（開幕の宴）============ -->
+<!-- data-hide-after を過ぎると自動で非表示（日本時間）。不要になったらセクションごと削除してよい -->
+<section class="enkai" id="enkai" data-hide-after="2027-01-18">
+  <div class="section-inner">
+    <p class="section-label reveal">Grand Opening Party</p>
+    <span class="enkai-badge reveal ja-only">白河夜船</span>
+    <span class="enkai-badge reveal en-only">SHIRAKAWA YOFUNE</span>
+    <h2 class="enkai-title reveal">
+      <span class="ja-only"><small>三晶プロダクション</small>開幕の宴</span>
+      <span class="en-only"><small>Mitsuakira Production</small>Grand Opening Party</span>
+    </h2>
+
+    <div class="enkai-grid">
+      <div class="enkai-greeting reveal">
+        <h3 class="ja-only">ごあいさつ<span>三遊亭円左衛門</span></h3>
+        <h3 class="en-only">Greetings<span>Sanyutei Enzaemon</span></h3>
+        <p class="ja-only">
+          夢を語り、人を結び、文化を育てる船を漕ぎ出したく、このたび株式会社三晶プロダクションを設立いたしました。<br>
+          多くの皆様とのご縁に支えられ、無事に船出の日を迎えられましたことを、心より感謝申し上げます。<br>
+          感謝と祝意を込め、「三晶プロダクション開幕の宴」を開催いたします。<br>
+          皆様とともに楽しい未来の夢を語り合えますことを心待ちにしております。
+        </p>
+        <p class="en-only">
+          To set sail on a ship that shares dreams, connects people, and nurtures culture, we have established Mitsuakira Production Co., Ltd.
+          We are deeply grateful to everyone whose support brought us safely to this day of departure.
+          With gratitude and in celebration, we will hold the Mitsuakira Production Grand Opening Party.
+          We look forward to sharing dreams of a joyful future with you.
+        </p>
+      </div>
+
+      <div class="enkai-detail reveal">
+        <p class="enkai-date ja-only">2027年1月17日（日）<br>17:00 開宴</p>
+        <p class="enkai-date en-only">Sun, January 17, 2027<br>Starts 5:00 PM</p>
+        <dl class="ja-only">
+          <dt>会場</dt><dd>シン鹿島（福島県白河市北中川原55）</dd>
+          <dt>会費</dt><dd>お一人様 8,000円</dd>
+          <dt>内容</dt><dd>立食形式・落語の口演</dd>
+          <dt>お申し込み</dt><dd>
+            電話 <a href="tel:09095681658">090-9568-1658</a><br>
+            メール <a href="mailto:1huji2taka3yutei@3akira.com?subject=%E9%96%8B%E5%B9%95%E3%81%AE%E5%AE%B4%20%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF&amp;body=%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E4%BA%BA%E6%95%B0%EF%BC%9A%0A%E3%81%8A%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%EF%BC%9A%0A">1huji2taka3yutei@3akira.com</a>
+          </dd>
+        </dl>
+        <dl class="en-only">
+          <dt>Venue</dt><dd>Shin Kashima (55 Kitanakagawara, Shirakawa, Fukushima)</dd>
+          <dt>Fee</dt><dd>¥8,000 per person</dd>
+          <dt>Program</dt><dd>Standing buffet &amp; rakugo performance</dd>
+          <dt>Reservations</dt><dd>
+            Tel <a href="tel:09095681658">090-9568-1658</a><br>
+            Email <a href="mailto:1huji2taka3yutei@3akira.com">1huji2taka3yutei@3akira.com</a>
+          </dd>
+        </dl>
+        <div class="enkai-actions">
+          <a href="#events" class="btn btn-primary">
+            <span class="ja-only">イベント情報を見る</span>
+            <span class="en-only">See Events</span>
+          </a>
+          <a href="#logo-contest" class="btn btn-outline">
+            <span class="ja-only">ロゴデザイン募集</span>
+            <span class="en-only">Logo Design Contest</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ VISION ============ -->
@@ -2434,6 +2673,65 @@
       ── Applications Open: September 2027 (Planned) / Final: May 2028 in Shirakawa ──<br>
       <small style="color: var(--color-sumi-light); margin-top: 8px; display: inline-block;">Details and application requirements will be announced upon the official site launch.</small>
     </div>
+  </div>
+</section>
+
+<!-- ============ LOGO DESIGN CONTEST ============ -->
+<section class="logo-contest" id="logo-contest">
+  <div class="section-inner">
+    <p class="section-label reveal">Logo Design Contest</p>
+    <h2 class="section-title reveal">
+      <span class="ja-only">ロゴデザイン募集</span>
+      <span class="en-only">Logo Design Contest</span>
+    </h2>
+    <p class="logo-contest-lead reveal ja-only">君のデザインが会社の顔になる！</p>
+    <p class="logo-contest-lead reveal en-only">Your design becomes the face of our company!</p>
+    <p class="logo-contest-intro reveal ja-only">
+      三晶プロダクションの公式ロゴを大募集します。印刷物、ウェブサイト、広報物など、さまざまな媒体で使用できるデザインを広く募集いたします。
+      年齢・経験・プロ・アマ不問、学生もOK！ 未来へ輝くデザインをお待ちしております。
+    </p>
+    <p class="logo-contest-intro reveal en-only">
+      We are looking for the official logo of Mitsuakira Production — a design that works across print, our website, and promotional materials.
+      Open to everyone regardless of age, experience, or professional status. Students welcome!
+    </p>
+
+    <table class="logo-contest-table reveal ja-only">
+      <tr><th>賞金</th><td><span class="prize">30,000円</span>（採用1点）<br>2027年1月17日の「開幕の宴」で授与式を行います。</td></tr>
+      <tr><th>応募資格</th><td>どなたでも応募できます（未成年の方は保護者の同意が必要です）。</td></tr>
+      <tr><th>募集内容</th><td>三晶プロダクションのロゴ（マーク、文字、またはその組み合わせ）。</td></tr>
+      <tr><th>作品形式</th><td>PNG・JPG・PDF のいずれか（1ファイル10MBまで）。手描きの場合はスキャンや撮影した画像で応募できます。</td></tr>
+      <tr><th>応募点数</th><td>お一人様3点まで。</td></tr>
+      <tr><th>応募方法</th><td>作品ファイルを添付し、次の項目を本文に書いてメールでお送りください。<br>氏名・年齢・住所・電話番号・メールアドレス・作品コンセプト</td></tr>
+      <tr><th>締め切り</th><td><strong>令和9年（2027年）1月10日（日）必着</strong></td></tr>
+      <tr><th>応募先</th><td>株式会社三晶プロダクション「ロゴ公募係」<br><a href="mailto:1huji2taka3yutei@3akira.com?subject=%E3%83%AD%E3%82%B4%E5%85%AC%E5%8B%9F%20%E5%BF%9C%E5%8B%9F&amp;body=%E6%B0%8F%E5%90%8D%EF%BC%9A%0A%E5%B9%B4%E9%BD%A2%EF%BC%9A%0A%E4%BD%8F%E6%89%80%EF%BC%9A%0A%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%EF%BC%9A%0A%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%EF%BC%9A%0A%E4%BD%9C%E5%93%81%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88%EF%BC%9A%0A%0A%EF%BC%88%E4%BD%9C%E5%93%81%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E6%B7%BB%E4%BB%98%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89">1huji2taka3yutei@3akira.com</a></td></tr>
+      <tr><th>結果発表</th><td>採用者には事前にご連絡のうえ、「開幕の宴」の席で発表します。</td></tr>
+    </table>
+    <table class="logo-contest-table reveal en-only">
+      <tr><th>Prize</th><td><span class="prize">¥30,000</span> (one winning design)<br>Awarded at the Grand Opening Party on January 17, 2027.</td></tr>
+      <tr><th>Eligibility</th><td>Anyone may apply (minors need a guardian's consent).</td></tr>
+      <tr><th>Design</th><td>A logo for Mitsuakira Production (symbol, lettering, or both).</td></tr>
+      <tr><th>File format</th><td>PNG, JPG, or PDF (up to 10 MB per file). Hand-drawn work may be scanned or photographed.</td></tr>
+      <tr><th>Entries</th><td>Up to 3 designs per person.</td></tr>
+      <tr><th>How to apply</th><td>Email your design as an attachment with your name, age, address, phone number, email address, and design concept.</td></tr>
+      <tr><th>Deadline</th><td><strong>Must arrive by Sunday, January 10, 2027</strong></td></tr>
+      <tr><th>Send to</th><td>Mitsuakira Production Co., Ltd., Logo Contest<br><a href="mailto:1huji2taka3yutei@3akira.com">1huji2taka3yutei@3akira.com</a></td></tr>
+      <tr><th>Results</th><td>The winner will be contacted in advance and announced at the Grand Opening Party.</td></tr>
+    </table>
+
+    <ul class="logo-contest-notes reveal ja-only">
+      <li>応募作品は、ご本人が制作した未発表のオリジナル作品に限ります。</li>
+      <li>採用作品の著作権（著作権法第27条・第28条の権利を含む）は株式会社三晶プロダクションに帰属し、応募者は著作者人格権を行使しないものとします。</li>
+      <li>採用作品は、使用にあたり一部を修正する場合があります。</li>
+      <li>応募作品は返却いたしません。</li>
+      <li>いただいた個人情報は、本公募に関するご連絡にのみ使用します。</li>
+    </ul>
+    <ul class="logo-contest-notes reveal en-only">
+      <li>Entries must be original, unpublished work created by the applicant.</li>
+      <li>Copyright of the winning design (including the rights under Articles 27 and 28 of the Japanese Copyright Act) will belong to Mitsuakira Production Co., Ltd., and the applicant agrees not to exercise moral rights.</li>
+      <li>The winning design may be partially modified for use.</li>
+      <li>Submitted works will not be returned.</li>
+      <li>Personal information will be used only for communication regarding this contest.</li>
+    </ul>
   </div>
 </section>
 
@@ -3270,12 +3568,13 @@
       For performance inquiries, contest questions, dojo enrollment, or sponsorship proposals, please feel free to contact us.
     </p>
     <div class="contact-info reveal">
-      <p class="contact-org ja-only">三晶プロダクション</p>
-      <p class="contact-org en-only">Mitsu Akira Production</p>
+      <p class="contact-org ja-only">株式会社 三晶プロダクション</p>
+      <p class="contact-org en-only">Mitsuakira Production Co., Ltd.</p>
       <p class="ja-only">福島県白河市道場小路 31-14</p>
       <p class="en-only">31-14 Dojo-koji, Shirakawa, Fukushima, Japan</p>
-      <p class="ja-only">Email：（公式サイト本公開時に開設）</p>
-      <p class="en-only">Email: (Available at official launch)</p>
+      <p class="ja-only">TEL：<a href="tel:09095681658" style="color: inherit;">090-9568-1658</a></p>
+      <p class="en-only">Tel: <a href="tel:+819095681658" style="color: inherit;">+81-90-9568-1658</a></p>
+      <p>Email：<a href="mailto:1huji2taka3yutei@3akira.com" style="color: inherit;">1huji2taka3yutei@3akira.com</a></p>
     </div>
 
     <!-- SNSリンク -->
@@ -3295,9 +3594,9 @@
     </div>
 
     <div class="reveal">
-      <a href="mailto:" class="btn btn-light" onclick="alert('お問い合わせ窓口は公式サイト本公開時に開設いたします。\\nContact form will be available at the official site launch.'); return false;">
-        <span class="ja-only">メールは準備中</span>
-        <span class="en-only">Email Coming Soon</span>
+      <a href="mailto:1huji2taka3yutei@3akira.com?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" class="btn btn-light">
+        <span class="ja-only">メールで問い合わせる</span>
+        <span class="en-only">Email Us</span>
       </a>
     </div>
   </div>
@@ -3321,6 +3620,7 @@
     <a href="#profile"><span class="ja-only">円左衛門</span><span class="en-only">Master</span></a>
     <a href="#events"><span class="ja-only">イベント</span><span class="en-only">Events</span></a>
     <a href="#contest"><span class="ja-only">コンテスト</span><span class="en-only">Contest</span></a>
+    <a href="#logo-contest"><span class="ja-only">ロゴ募集</span><span class="en-only">Logo</span></a>
     <a href="#dojo"><span class="ja-only">道場</span><span class="en-only">Dojo</span></a>
     <a href="#goods"><span class="ja-only">グッズ</span><span class="en-only">Goods</span></a>
     <a href="gallery.html"><span class="ja-only">写真集</span><span class="en-only">Gallery</span></a>
@@ -4406,6 +4706,16 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeApplyModal();
   });
+</script>
+
+<!-- 期限付きセクション：data-hide-after の日付（日本時間）以降は非表示 -->
+<script>
+  (function () {
+    const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    document.querySelectorAll('[data-hide-after]').forEach(function (el) {
+      if (todayJst >= el.dataset.hideAfter) el.remove();
+    });
+  })();
 </script>
 
 <!-- 隠しコマンド：ロゴを3秒以内に5回すばやくタップ/クリックすると管理画面へ -->
