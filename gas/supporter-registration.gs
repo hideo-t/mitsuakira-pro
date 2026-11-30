@@ -737,7 +737,9 @@ function submitReservation(data) {
   if (capacity > 0) {
     const remainingSeats = capacity - (parseInt(eventInfo.reserved_count, 10) || 0);
     if ((parseInt(data.partySize, 10) || 1) > remainingSeats) {
-      return { success: false, message: '申し訳ございません。残席が不足しています（残り ' + Math.max(remainingSeats, 0) + ' 席）。', remainingSeats: remainingSeats };
+      return { success: false, message: remainingSeats <= 0
+        ? '申し訳ございません。満席のため受付を終了しました。'
+        : '申し訳ございません。ご希望の人数分のお席をご用意できません。人数を減らすか、主催者へお問い合わせください。' };
     }
   }
 

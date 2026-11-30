@@ -4073,6 +4073,17 @@
   }
 
   // "2026-09-10" を「ローカル日付」として解釈する。
+  // 席数・予約数は表に出さず、空き具合だけを言葉で示す。
+  // 定員なし（空欄・0）は何も表示しない。残りが定員の3割以下で「あと少し」。
+  function seatStatusText(ev, isJapanese) {
+    const capacity = parseInt(ev.capacity) || 0;
+    if (capacity <= 0) return '';
+    const remaining = capacity - (parseInt(ev.reserved_count || ev.reservedCount) || 0);
+    if (remaining <= 0) return isJapanese ? '満席' : 'Full';
+    if (remaining <= Math.ceil(capacity * 0.3)) return isJapanese ? 'あと少し' : 'Almost full';
+    return isJapanese ? '余裕あり' : 'Available';
+  }
+
   // new Date("2026-09-10") は UTC 深夜と解釈されるため、
   // 日本より西のタイムゾーンでは前日にずれて表示されてしまう。
   function parseEventDate(value) {
@@ -4196,9 +4207,7 @@
       const capacity = parseInt(ev.capacity) || 0;
       const reservedCount = parseInt(ev.reserved_count) || 0;
       const remainingSeats = capacity - reservedCount;
-      const seatsText = capacity > 0
-        ? (isJapanese ? `${capacity} 席` : `${capacity} seats`)
-        : '';
+      const seatsText = seatStatusText(ev, isJapanese);
 
       // Price display
       const priceGeneral = parseInt(ev.price_general) || 0;
@@ -4302,7 +4311,7 @@
             ` : ''}
             ${seatsText ? `
               <div class="event-detail-row">
-                <span class="event-detail-label">${isJapanese ? '総席数' : 'Total seats'}</span>
+                <span class="event-detail-label">${isJapanese ? '空き状況' : 'Availability'}</span>
                 <span class="event-detail-value">${seatsText}</span>
               </div>
             ` : ''}
@@ -4448,10 +4457,10 @@
     }
     document.getElementById('applyEventPrice').textContent = priceDisplay;
 
-    // Total seats
-    const capacity = parseInt(event.capacity) || 0;
-    const seatsText = capacity > 0
-      ? (isJapanese ? `総席数: ${capacity} 席` : `Total seats: ${capacity}`)
+    // 空き状況（席数は出さない）
+    const seatStatus = seatStatusText(event, isJapanese);
+    const seatsText = seatStatus
+      ? (isJapanese ? `空き状況: ${seatStatus}` : `Availability: ${seatStatus}`)
       : '';
     document.getElementById('applyEventSeats').textContent = seatsText;
 
