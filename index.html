@@ -4048,7 +4048,7 @@
       if (response.ok) {
         const data = await response.json();
         if (data.events && data.events.length > 0) {
-          renderEvents(data.events);
+          renderEvents(data.events.map(stripSeatNumbers));
         } else {
           grid.innerHTML = `
             <div class="no-events">
@@ -4072,18 +4072,42 @@
     }
   }
 
-  // "2026-09-10" を「ローカル日付」として解釈する。
   // 席数・予約数は表に出さず、空き具合だけを言葉で示す。
   // 定員なし（空欄・0）は何も表示しない。残りが定員の3割以下で「あと少し」。
-  function seatStatusText(ev, isJapanese) {
-    const capacity = parseInt(ev.capacity) || 0;
+  // GAS は数字を返さず seat_status（'' / available / few / full）だけを返す。
+  // 旧 GAS（capacity・reserved_count を返す版）が動いている間は数字から同じ区分を出す。
+  function seatStatusOf(ev) {
+    if (ev && ev.seat_status !== undefined) return ev.seat_status || '';
+    const capacity = parseInt(ev && ev.capacity) || 0;
     if (capacity <= 0) return '';
     const remaining = capacity - (parseInt(ev.reserved_count || ev.reservedCount) || 0);
-    if (remaining <= 0) return isJapanese ? '満席' : 'Full';
-    if (remaining <= Math.ceil(capacity * 0.3)) return isJapanese ? 'あと少し' : 'Almost full';
-    return isJapanese ? '余裕あり' : 'Available';
+    if (remaining <= 0) return 'full';
+    if (remaining <= Math.ceil(capacity * 0.3)) return 'few';
+    return 'available';
   }
 
+  function isEventFull(ev) {
+    return seatStatusOf(ev) === 'full';
+  }
+
+  function seatStatusText(ev, isJapanese) {
+    const s = seatStatusOf(ev);
+    if (s === 'full') return isJapanese ? '満席' : 'Full';
+    if (s === 'few') return isJapanese ? 'あと少し' : 'Almost full';
+    if (s === 'available') return isJapanese ? '余裕あり' : 'Available';
+    return '';
+  }
+
+  // 画面に渡すイベントから数字を取り除く（旧 GAS が返している間の保険）
+  function stripSeatNumbers(ev) {
+    const copy = Object.assign({}, ev, { seat_status: seatStatusOf(ev) });
+    delete copy.capacity;
+    delete copy.reserved_count;
+    delete copy.reservedCount;
+    return copy;
+  }
+
+  // "2026-09-10" を「ローカル日付」として解釈する。
   // new Date("2026-09-10") は UTC 深夜と解釈されるため、
   // 日本より西のタイムゾーンでは前日にずれて表示されてしまう。
   function parseEventDate(value) {
@@ -4203,10 +4227,7 @@
       const dateObj = parseEventDate(ev.date);
       const dateStr = formatEventDate(dateObj, isJapanese);
 
-      // Calculate remaining seats
-      const capacity = parseInt(ev.capacity) || 0;
-      const reservedCount = parseInt(ev.reserved_count) || 0;
-      const remainingSeats = capacity - reservedCount;
+      const isFull = isEventFull(ev);
       const seatsText = seatStatusText(ev, isJapanese);
 
       // Price display
@@ -4354,9 +4375,9 @@
           </div>
           <div class="event-card-footer">
             ${isOwn ? `
-              <button class="btn btn-primary btn-apply" onclick='openApplyModal(${JSON.stringify(ev).replace(/'/g, "&#39;")})' ${remainingSeats <= 0 && capacity > 0 ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
-                <span class="ja-only">${remainingSeats <= 0 && capacity > 0 ? '満席' : '申し込む'}</span>
-                <span class="en-only">${remainingSeats <= 0 && capacity > 0 ? 'Full' : 'Apply'}</span>
+              <button class="btn btn-primary btn-apply" onclick='openApplyModal(${JSON.stringify(ev).replace(/'/g, "&#39;")})' ${isFull ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                <span class="ja-only">${isFull ? '満席' : '申し込む'}</span>
+                <span class="en-only">${isFull ? 'Full' : 'Apply'}</span>
               </button>
             ` : (contactLink ? `
               <a class="btn btn-primary" href="${contactLink.href}"${contactLink.external ? ' target="_blank" rel="noopener"' : ''}>
@@ -4390,9 +4411,7 @@
       const firstOpen = events.find(ev => {
         // 外部主催の回は当サイトで申し込めないので自動オープンの対象外
         if (ev.status === 'inquiry' || !isOwnOrganizer(ev.organizer)) return false;
-        const cap = parseInt(ev.capacity) || 0;
-        const sold = parseInt(ev.reserved_count || ev.reservedCount || 0);
-        return cap === 0 || (cap - sold) > 0;
+        return !isEventFull(ev);
       });
       if (firstOpen) {
         setTimeout(() => openApplyModal(firstOpen), 200);

@@ -1437,6 +1437,17 @@ function getEventArchiveAt_(value) {
   return Date.UTC(year, month, date + 2) - 9 * 60 * 60 * 1000;
 }
 
+// 公開サイト向けの空き具合。'' = 定員なし / 'available' = 余裕あり /
+// 'few' = あと少し（残りが定員の3割以下）/ 'full' = 満席
+function getSeatStatus_(capacityValue, reservedValue) {
+  const capacity = parseInt(capacityValue, 10) || 0;
+  if (capacity <= 0) return '';
+  const remaining = capacity - (parseInt(reservedValue, 10) || 0);
+  if (remaining <= 0) return 'full';
+  if (remaining <= Math.ceil(capacity * 0.3)) return 'few';
+  return 'available';
+}
+
 function getPublicEvents() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const sheet = ss.getSheetByName(SHEET_EVENTS);
@@ -1461,8 +1472,8 @@ function getPublicEvents() {
           time_end: formatTime(data[i][6]),
           venue_name: data[i][7],
           venue_address: data[i][8],
-          capacity: data[i][10],
-          reserved_count: data[i][11] || 0,
+          // 定員・予約数は公開しない。空き具合の区分だけ返す。
+          seat_status: getSeatStatus_(data[i][10], data[i][11]),
           price_general: data[i][13],
           price_member: data[i][14],
           price_includes: data[i][15],
