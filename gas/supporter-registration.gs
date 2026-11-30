@@ -67,7 +67,8 @@ function testEmailSend() {
 
   // テストメール送信
   try {
-    GmailApp.sendEmail(adminEmail, '【テスト】三晶プロダクション メール送信テスト',
+    // お客様に届くメールと同じ差出人名・返信先で送り、見え方を確認できるようにする
+    sendOfficialMail_(adminEmail, '【テスト】三晶プロダクション メール送信テスト',
       'これはメール送信機能のテストです。\n\nこのメールが届いていれば、メール送信は正常に動作しています。');
     console.log('テストメールを送信しました: ' + adminEmail);
 
@@ -1298,7 +1299,7 @@ ${verifyUrl}
 ${mailSignature_()}
 `;
 
-  GmailApp.sendEmail(info.email, subject, body);
+  sendOfficialMail_(info.email, subject, body);
 }
 
 // ===== サポーター登録 Step3: 詳細情報登録完了 =====
@@ -1980,7 +1981,7 @@ ${reservationNoteBlock_()}※このメールに心当たりがない場合は、
 ${mailSignature_()}
 `;
 
-  GmailApp.sendEmail(info.email, subject, body);
+  sendOfficialMail_(info.email, subject, body);
 }
 
 function sendReservationConfirmedEmail(info) {
@@ -2017,7 +2018,7 @@ ${mailSignature_()}
 ─────────────────────────
 `;
 
-  GmailApp.sendEmail(info.email, subject, body);
+  sendOfficialMail_(info.email, subject, body);
 }
 
 function sendMemberConfirmationEmail(info) {
@@ -2044,7 +2045,7 @@ ${confirmUrl}
 ${mailSignature_()}
 `;
 
-  GmailApp.sendEmail(info.email, subject, body);
+  sendOfficialMail_(info.email, subject, body);
 }
 
 function sendMemberWelcomeEmail(info) {
@@ -2088,7 +2089,7 @@ ${mailSignature_()}
 ─────────────────────────
 `;
 
-  GmailApp.sendEmail(info.email, subject, body);
+  sendOfficialMail_(info.email, subject, body);
 }
 
 // ===== メール送信ログ =====

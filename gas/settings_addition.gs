@@ -15,6 +15,9 @@
 
 const SHEET_SETTINGS = 'settings';
 
+// 事務所の公式アドレス。顧客向けメールの返信先・署名に使う（設定で上書き可）。
+const OFFICIAL_EMAIL = '1huji2taka3yutei@3akira.com';
+
 /**
  * 設定項目の定義。ここが唯一の正で、シートも管理画面もこの配列から作られます。
  * 項目を増やすときは、この配列に1行足すだけで管理画面にも出ます。
@@ -74,8 +77,8 @@ const SETTINGS_DEFINITION = [
     key: 'contact_email',
     label: 'お問い合わせ先メールアドレス',
     type: 'text',
-    default: '',
-    note: 'お客様へ送るメールの末尾に載ります。空にすると、その行は出ません。上の通知先とは別のものです。'
+    default: OFFICIAL_EMAIL,
+    note: 'お客様へ送るメールの末尾と返信先に使います。上の通知先とは別のものです。'
   },
   {
     group: '基本情報',
@@ -271,6 +274,41 @@ function saveSettings(data) {
   return { success: true, message: saved + '件の設定を保存しました' };
 }
 
+// ===== 送信元・返信先 =====
+
+/**
+ * 顧客向けの差出人名・返信先・(使えるなら)送信元アドレス。
+ * スクリプト所有者の個人アドレスが表に出ないよう、すべての送信でこれを使う。
+ * from は Gmail の「他のアドレスからメールを送信」に登録済みのときだけ付ける
+ * （未登録のアドレスを from に指定すると送信自体が失敗するため）。
+ */
+function officialEmail_() {
+  return getSetting_('contact_email', OFFICIAL_EMAIL);
+}
+
+function mailSenderOptions_() {
+  const address = officialEmail_();
+  const options = {
+    name: getSetting_('org_name', '三晶プロダクション'),
+    replyTo: address
+  };
+  try {
+    const aliases = GmailApp.getAliases().map(function (a) { return String(a).toLowerCase(); });
+    if (aliases.indexOf(address.toLowerCase()) !== -1) options.from = address;
+  } catch (e) {
+    console.error('getAliases error:', e);
+  }
+  return options;
+}
+
+/**
+ * GmailApp.sendEmail の置き換え。差出人名と返信先を必ず付ける。
+ */
+function sendOfficialMail_(to, subject, body, extra) {
+  const options = Object.assign(mailSenderOptions_(), extra || {});
+  GmailApp.sendEmail(to, subject, body, options);
+}
+
 // ===== 顧客向けメールへの差し込み =====
 
 /**
@@ -287,7 +325,7 @@ function mailSignature_() {
   if (url) lines.push(url);
 
   if (s.contact_phone) lines.push('お電話　' + s.contact_phone);
-  if (s.contact_email) lines.push('メール　' + s.contact_email);
+  lines.push('メール　' + (s.contact_email || OFFICIAL_EMAIL));
   if (s.line_url) lines.push('LINE　' + s.line_url);
 
   lines.push(rule);

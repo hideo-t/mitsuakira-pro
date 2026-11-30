@@ -133,11 +133,7 @@ function sendConfirmationEmail(email, event, reservation, confirmUrl) {
     'https://hideo-t.github.io/mitsuakira-pro/',
   ].filter(function(line){ return line !== ''; }).join('\n');
 
-  MailApp.sendEmail({
-    to:      email,
-    subject: '【三晶プロダクション】仮予約のご確認 — ' + (event.title || ''),
-    body:    body,
-  });
+  sendOfficialMail_(email, '【三晶プロダクション】仮予約のご確認 — ' + (event.title || ''), body);
 }
 
 
@@ -169,11 +165,7 @@ function sendConfirmedEmail(email, event, reservation) {
     'https://hideo-t.github.io/mitsuakira-pro/',
   ].filter(function(line){ return line !== ''; }).join('\n');
 
-  MailApp.sendEmail({
-    to:      email,
-    subject: '【三晶プロダクション】ご予約確定のお知らせ — ' + (event.title || ''),
-    body:    body,
-  });
+  sendOfficialMail_(email, '【三晶プロダクション】ご予約確定のお知らせ — ' + (event.title || ''), body);
 }
 
 

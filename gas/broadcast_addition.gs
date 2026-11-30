@@ -53,11 +53,8 @@ function broadcastAnnouncement(data) {
       return { success: false, message: 'テスト送信はメールのみ対応です。本番配信でLINEに送られます。' };
     }
     try {
-      MailApp.sendEmail({
-        to: data.email,
-        subject: '[テスト] ' + subject,
-        body: '※これはテスト送信です。本番では全会員に配信されます。\n\n' + body
-      });
+      sendOfficialMail_(data.email, '[テスト] ' + subject,
+        '※これはテスト送信です。本番では全会員に配信されます。\n\n' + body);
       return { success: true, message: 'テストメールを ' + data.email + ' に送信しました。', emailCount: 1, lineCount: 0 };
     } catch (err) {
       return { success: false, message: 'テスト送信に失敗: ' + err.toString() };
@@ -74,12 +71,8 @@ function broadcastAnnouncement(data) {
     for (var i = 0; i < emails.length; i += 50) {
       var chunk = emails.slice(i, i + 50);
       try {
-        MailApp.sendEmail({
-          to: data.email,          // 表向きのTo＝管理者自身。実宛先はBCC。
-          bcc: chunk.join(','),
-          subject: subject,
-          body: body
-        });
+        // 表向きの To は事務所の公式アドレス（管理者の個人アドレスを出さない）。実宛先は BCC。
+        sendOfficialMail_(officialEmail_(), subject, body, { bcc: chunk.join(',') });
         result.emailCount += chunk.length;
       } catch (err) {
         result.errors.push('email chunk ' + i + ': ' + err.toString());
