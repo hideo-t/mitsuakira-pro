@@ -14,8 +14,10 @@ const SITE_URL = 'https://hideo-t.github.io/mitsuakira-pro';
 const LINE_URL = 'https://lin.ee/zMR1NuAF';
 
 // LINE Messaging API設定
-// LINE Developersコンソールで取得したChannel Access Token
-const LINE_CHANNEL_ACCESS_TOKEN = '4ZAB3Fu5GqbH4LqC3bIS4Z3lFZg9v0SwnMajMFib33usckudkpZycMcBMdL9NmsI+0C2ON/P/zKo7VyvR8z3h0zRxvWJnAP0p6nns4hcOg1fF5ugC84duey2b7Oh/lmEkI0Q2slmbxYkBFJ8rccmcQdB04t89/1O/w1cDnyilFU=';
+// Channel Access Token はコードに書かない。Apps Script の
+// 「プロジェクトの設定 → スクリプト プロパティ」に LINE_CHANNEL_ACCESS_TOKEN として登録する。
+const LINE_CHANNEL_ACCESS_TOKEN =
+  PropertiesService.getScriptProperties().getProperty('LINE_CHANNEL_ACCESS_TOKEN') || '';
 
 // シート名
 const SHEET_MEMBERS = 'members';
@@ -730,10 +732,13 @@ function submitReservation(data) {
     return { success: false, message: 'Event not found: ' + data.eventId };
   }
 
-  // 残席チェック
-  const remainingSeats = eventInfo.capacity - eventInfo.reserved_count;
-  if (data.partySize > remainingSeats) {
-    return { success: false, message: 'Not enough seats available', remainingSeats: remainingSeats };
+  // 残席チェック。定員が空欄・0 のイベントは公開サイトと同じく「定員なし」として扱う。
+  const capacity = parseInt(eventInfo.capacity, 10) || 0;
+  if (capacity > 0) {
+    const remainingSeats = capacity - (parseInt(eventInfo.reserved_count, 10) || 0);
+    if ((parseInt(data.partySize, 10) || 1) > remainingSeats) {
+      return { success: false, message: '申し訳ございません。残席が不足しています（残り ' + Math.max(remainingSeats, 0) + ' 席）。', remainingSeats: remainingSeats };
+    }
   }
 
   // 会員ID検証（入力された場合）
@@ -1644,15 +1649,15 @@ function updateEventReservedCount(eventId, addCount) {
   const data = sheet.getDataRange().getValues();
   for (let i = 1; i < data.length; i++) {
     if (data[i][0] === eventId) {
-      const currentCount = data[i][11] || 0;
-      const newCount = currentCount + addCount;
-      const capacity = data[i][10];
+      const currentCount = parseInt(data[i][11], 10) || 0;
+      const newCount = currentCount + (parseInt(addCount, 10) || 0);
+      const capacity = parseInt(data[i][10], 10) || 0;
       const row = i + 1;
 
       sheet.getRange(row, 12).setValue(newCount); // reserved_count
 
-      // 満席チェック
-      if (newCount >= capacity) {
+      // 満席チェック（定員空欄・0 は定員なしなので満席にしない）
+      if (capacity > 0 && newCount >= capacity) {
         sheet.getRange(row, 19).setValue('full'); // status
       }
       break;
