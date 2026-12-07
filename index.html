@@ -4170,6 +4170,14 @@
     return !name || OWN_ORGANIZER_PATTERN.test(name);
   }
 
+  // Google Drive の共有リンク（/file/d/ID/view, open?id=ID）は <img> に直接使えないので画像配信URLに変換する
+  function toImageSrc(url) {
+    const u = String(url || '').trim();
+    if (!u) return '';
+    const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+    return m ? `https://lh3.googleusercontent.com/d/${m[1]}=w1200` : u;
+  }
+
   function escapeHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -4273,12 +4281,14 @@
       const venueName = ev.venue_name || ev.venue || '';
       // シートの列名は venue_address。ev.address しか見ておらず住所が出ていなかった。
       const venueAddress = ev.venue_address || ev.address || '';
+      // シートの列名は image_url。ev.imageUrl しか見ておらず画像が出ていなかった。
+      const imageSrc = toImageSrc(ev.image_url || ev.imageUrl);
       // 住所が空の会場でも会場名だけで地図は引ける
       const mapQuery = encodeURIComponent(venueAddress || venueName);
 
       return `
         <div class="event-card">
-          ${ev.imageUrl ? `<div class="event-card-image"><img src="${ev.imageUrl}" alt="${ev.title}"></div>` : ''}
+          ${imageSrc ? `<div class="event-card-image"><img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(ev.title)}" loading="lazy"></div>` : ''}
           <div class="event-card-header">
             <div class="event-card-date">
               <span class="ecd-day">${dateStr}</span>

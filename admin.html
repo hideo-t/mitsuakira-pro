@@ -1046,7 +1046,9 @@
     const previewImg = document.getElementById('previewImg');
 
     if (url) {
-      previewImg.src = url;
+      // Drive の共有リンクはそのままでは表示できないので、公開サイトと同じ変換をかける
+      const m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+      previewImg.src = m ? `https://lh3.googleusercontent.com/d/${m[1]}=w1200` : url;
       previewDiv.style.display = 'block';
       previewImg.onerror = () => {
         previewDiv.style.display = 'none';
