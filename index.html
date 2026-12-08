@@ -4330,6 +4330,7 @@
             ${venue ? `<p class="past-meta">${escapeHtml(venue)}</p>` : ''}
             ${ev.program ? `<p class="past-program">${escapeHtml(ev.program).replace(/\n/g, '<br>')}</p>` : ''}
             ${organizer ? `<p class="past-meta">${isJapanese ? '主催' : 'Organizer'}: ${escapeHtml(organizer)}</p>` : ''}
+            ${(ev.cohost || '').trim() ? `<p class="past-meta">${isJapanese ? '共催' : 'Co-host'}: ${escapeHtml(ev.cohost.trim())}</p>` : ''}
           </div>
         </li>
       `;
@@ -4606,6 +4607,10 @@
             ${organizerName ? `<div class="event-detail-row">
               <span class="event-detail-label">${isJapanese ? '主催' : 'Organizer'}</span>
               <span class="event-detail-value">${escapeHtml(organizerName)}</span>
+            </div>` : ''}
+            ${(ev.cohost || '').trim() ? `<div class="event-detail-row">
+              <span class="event-detail-label">${isJapanese ? '共催' : 'Co-host'}</span>
+              <span class="event-detail-value">${escapeHtml(ev.cohost.trim())}</span>
             </div>` : ''}
             ${inquiryOnly && ev.description ? `<div class="event-detail-row">
               <span class="event-detail-label">${isJapanese ? 'ご案内' : 'Details'}</span>

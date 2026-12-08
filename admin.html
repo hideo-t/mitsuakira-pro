@@ -500,6 +500,14 @@
         </div>
       </div>
 
+      <!-- 共催は主催の下にそのまま表示する（申し込みの可否には関係しない） -->
+      <div class="form-row full">
+        <div class="form-group">
+          <label for="eventCohost">共催</label>
+          <input type="text" id="eventCohost" placeholder="コミュニティ・カフェ EMANON（無ければ空欄）">
+        </div>
+      </div>
+
       <div class="form-row full">
         <div class="form-group">
           <label for="eventVenue">会場名 *</label>
@@ -1036,6 +1044,7 @@
       document.getElementById('eventOpenTime').value = eventData.time_open || '';
       document.getElementById('eventStartTime').value = eventData.time_start || '';
       document.getElementById('eventOrganizer').value = eventData.organizer || '';
+      document.getElementById('eventCohost').value = eventData.cohost || '';
       document.getElementById('eventVenue').value = eventData.venue_name || '';
       document.getElementById('eventAddress').value = eventData.venue_address || '';
       document.getElementById('eventVenueUrl').value = eventData.venue_access || '';
@@ -1085,6 +1094,7 @@
     document.getElementById('eventOpenTime').value = '';
     document.getElementById('eventStartTime').value = '';
     document.getElementById('eventOrganizer').value = '';
+    document.getElementById('eventCohost').value = '';
     document.getElementById('eventVenue').value = '';
     document.getElementById('eventAddress').value = '';
     document.getElementById('eventVenueUrl').value = '';
@@ -1123,6 +1133,7 @@
       timeStart: document.getElementById('eventStartTime').value,
       timeEnd: '',
       organizer: document.getElementById('eventOrganizer').value,
+      cohost: document.getElementById('eventCohost').value,
       contact: document.getElementById('eventContact').value,
       venueName: document.getElementById('eventVenue').value,
       venueAddress: document.getElementById('eventAddress').value,

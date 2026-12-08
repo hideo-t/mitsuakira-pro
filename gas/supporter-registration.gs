@@ -30,7 +30,7 @@ const SHEET_MEMBERS = 'members';
 const SHEET_EVENTS = 'events';
 
 // events シートの列数。24: organizer（主催）, 25: contact（問い合わせ先）を末尾に追加した。
-const EVENT_COL_COUNT = 25;
+const EVENT_COL_COUNT = 26;
 // 主催が自社かどうかの判定に使う語。ここに該当しない主催名は「外部主催」として扱い、
 // サイト側では申し込みボタンではなく問い合わせ先を出す。
 const OWN_ORGANIZER_PATTERN = /三晶|円左衛門|mitsuakira/i;
@@ -102,7 +102,7 @@ function setupTestData() {
       'venue_name', 'venue_address', 'venue_access', 'capacity', 'reserved_count', 'waitlist_count',
       'price_general', 'price_member', 'price_includes', 'accept_start', 'accept_end',
       'status', 'image_url', 'created_at', 'updated_at', 'program',
-      'organizer', 'contact'
+      'organizer', 'contact', 'cohost'
     ]);
     eventsSheet.getRange(1, 1, 1, EVENT_COL_COUNT).setFontWeight('bold').setBackground('#1A2840').setFontColor('#FFFFFF');
     eventsSheet.setFrozenRows(1);
@@ -1392,8 +1392,8 @@ function completeRegistration(data) {
 function ensureEventColumns_(sheet) {
   if (!sheet) return;
   const header = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), EVENT_COL_COUNT)).getValues()[0];
-  if (header[23] !== 'organizer' || header[24] !== 'contact') {
-    sheet.getRange(1, 24, 1, 2).setValues([['organizer', 'contact']]);
+  if (header[23] !== 'organizer' || header[24] !== 'contact' || header[25] !== 'cohost') {
+    sheet.getRange(1, 24, 1, 3).setValues([['organizer', 'contact', 'cohost']]);
     sheet.getRange(1, 1, 1, EVENT_COL_COUNT).setFontWeight('bold').setBackground('#1A2840').setFontColor('#FFFFFF');
   }
 }
@@ -1438,7 +1438,8 @@ function getEventById(eventId) {
         updated_at: data[i][21],
         program: data[i][22] || '',
         organizer: data[i][23] || '',   // 主催（24列目）
-        contact: data[i][24] || ''      // 問い合わせ先（25列目）
+        contact: data[i][24] || '',     // 問い合わせ先（25列目）
+        cohost: data[i][25] || ''       // 共催（26列目）
       };
     }
   }
@@ -1505,7 +1506,8 @@ function getPublicEvents() {
           image_url: data[i][19],
           program: data[i][22] || '',  // 出し物（23列目）
           organizer: data[i][23] || '',  // 主催（24列目）
-          contact: data[i][24] || ''     // 問い合わせ先（25列目・外部主催のとき表示）
+          contact: data[i][24] || '',    // 問い合わせ先（25列目・外部主催のとき表示）
+          cohost: data[i][25] || ''      // 共催（26列目）
         });
       }
     }
@@ -1543,7 +1545,8 @@ function getPastEvents() {
       status: status,
       image_url: data[i][19],
       program: data[i][22] || '',
-      organizer: data[i][23] || ''
+      organizer: data[i][23] || '',
+      cohost: data[i][25] || ''
     });
   }
 
@@ -1585,7 +1588,8 @@ function getAllEvents() {
       updated_at: data[i][21],
       program: data[i][22] || '',  // 出し物（23列目）
       organizer: data[i][23] || '',  // 主催（24列目）
-      contact: data[i][24] || ''     // 問い合わせ先（25列目）
+      contact: data[i][24] || '',    // 問い合わせ先（25列目）
+      cohost: data[i][25] || ''      // 共催（26列目）
     });
   }
 
@@ -1717,7 +1721,7 @@ function saveEvent(data) {
       'venue_name', 'venue_address', 'venue_access', 'capacity', 'reserved_count', 'waitlist_count',
       'price_general', 'price_member', 'price_includes', 'accept_start', 'accept_end',
       'status', 'image_url', 'created_at', 'updated_at', 'program',
-      'organizer', 'contact'
+      'organizer', 'contact', 'cohost'
     ]);
     sheet.getRange(1, 1, 1, EVENT_COL_COUNT).setFontWeight('bold').setBackground('#1A2840').setFontColor('#FFFFFF');
     sheet.setFrozenRows(1);
@@ -1751,6 +1755,7 @@ function saveEvent(data) {
         sheet.getRange(row, 23).setValue(data.program || '');   // 出し物
         sheet.getRange(row, 24).setValue(data.organizer || '');  // 主催
         sheet.getRange(row, 25).setValue(data.contact || '');    // 問い合わせ先
+        sheet.getRange(row, 26).setValue(data.cohost || '');     // 共催
         return { success: true, eventId: data.eventId };
       }
     }
@@ -1783,7 +1788,8 @@ function saveEvent(data) {
       now,
       data.program || '',    // 出し物（23列目）
       data.organizer || '',  // 主催（24列目）
-      data.contact || ''     // 問い合わせ先（25列目）
+      data.contact || '',    // 問い合わせ先（25列目）
+      data.cohost || ''      // 共催（26列目）
     ]);
     return { success: true, eventId: eventId };
   }
@@ -2290,7 +2296,7 @@ function testSetup() {
       'venue_name', 'venue_address', 'venue_access', 'capacity', 'reserved_count', 'waitlist_count',
       'price_general', 'price_member', 'price_includes', 'accept_start', 'accept_end',
       'status', 'image_url', 'created_at', 'updated_at', 'program',
-      'organizer', 'contact'
+      'organizer', 'contact', 'cohost'
     ]);
     eventSheet.getRange(1, 1, 1, EVENT_COL_COUNT).setFontWeight('bold').setBackground('#1A2840').setFontColor('#FFFFFF');
     eventSheet.setFrozenRows(1);
