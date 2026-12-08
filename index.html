@@ -791,7 +791,102 @@
     margin-bottom: 32px;
   }
 
+  .logo-form-wrap {
+    background: var(--color-base);
+    border: 1px solid rgba(26, 40, 64, 0.1);
+    border-top: 4px solid var(--color-hi);
+    padding: 40px;
+    max-width: 720px;
+  }
+
+  .logo-form-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--color-edo);
+    margin-bottom: 12px;
+  }
+
+  .logo-form-lead {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-sumi-light);
+    margin-bottom: 28px;
+  }
+
+  .logo-form-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+  }
+
+  .logo-file-list {
+    list-style: none;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--color-sumi-light);
+  }
+
+  .logo-file-list li.is-error {
+    color: var(--color-hi);
+  }
+
+  .logo-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--color-edo);
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+
+  .logo-check[hidden] {
+    display: none;
+  }
+
+  .logo-check input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .logo-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .logo-submit {
+    margin-top: 12px;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .logo-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .logo-form-done {
+    font-family: var(--serif);
+    line-height: 2;
+    color: var(--color-edo);
+  }
+
+  .logo-form-done-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-moegi);
+    margin-bottom: 12px;
+  }
+
   @media (max-width: 760px) {
+    .logo-form-wrap { padding: 24px; }
+    .logo-form-row { grid-template-columns: 1fr; gap: 0; }
     .enkai-grid { grid-template-columns: 1fr; gap: 32px; }
     .enkai-detail { padding: 24px; }
     .logo-contest-table th,
@@ -2701,7 +2796,7 @@
       <tr><th>募集内容</th><td>三晶プロダクションのロゴ（マーク、文字、またはその組み合わせ）。</td></tr>
       <tr><th>作品形式</th><td>PNG・JPG・PDF のいずれか（1ファイル10MBまで）。手描きの場合はスキャンや撮影した画像で応募できます。</td></tr>
       <tr><th>応募点数</th><td>お一人様3点まで。</td></tr>
-      <tr><th>応募方法</th><td>作品ファイルを添付し、次の項目を本文に書いてメールでお送りください。<br>氏名・年齢・住所・電話番号・メールアドレス・作品コンセプト</td></tr>
+      <tr><th>応募方法</th><td><a href="#logoFormWrap">下の応募フォーム</a>から送信してください。<br>メールでも応募できます。その場合は作品ファイルを添付し、氏名・年齢・住所・電話番号・メールアドレス・作品コンセプトを本文に書いてお送りください。</td></tr>
       <tr><th>締め切り</th><td><strong>令和9年（2027年）1月10日（日）必着</strong></td></tr>
       <tr><th>応募先</th><td>株式会社三晶プロダクション「ロゴ公募係」<br><a href="mailto:1huji2taka3yutei@3akira.com?subject=%E3%83%AD%E3%82%B4%E5%85%AC%E5%8B%9F%20%E5%BF%9C%E5%8B%9F&amp;body=%E6%B0%8F%E5%90%8D%EF%BC%9A%0A%E5%B9%B4%E9%BD%A2%EF%BC%9A%0A%E4%BD%8F%E6%89%80%EF%BC%9A%0A%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%EF%BC%9A%0A%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%EF%BC%9A%0A%E4%BD%9C%E5%93%81%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88%EF%BC%9A%0A%0A%EF%BC%88%E4%BD%9C%E5%93%81%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E6%B7%BB%E4%BB%98%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89">1huji2taka3yutei@3akira.com</a></td></tr>
       <tr><th>結果発表</th><td>採用者には事前にご連絡のうえ、「開幕の宴」の席で発表します。</td></tr>
@@ -2712,7 +2807,7 @@
       <tr><th>Design</th><td>A logo for Mitsuakira Production (symbol, lettering, or both).</td></tr>
       <tr><th>File format</th><td>PNG, JPG, or PDF (up to 10 MB per file). Hand-drawn work may be scanned or photographed.</td></tr>
       <tr><th>Entries</th><td>Up to 3 designs per person.</td></tr>
-      <tr><th>How to apply</th><td>Email your design as an attachment with your name, age, address, phone number, email address, and design concept.</td></tr>
+      <tr><th>How to apply</th><td>Use the <a href="#logoFormWrap">application form below</a>, or email your design as an attachment with your name, age, address, phone number, email address, and design concept.</td></tr>
       <tr><th>Deadline</th><td><strong>Must arrive by Sunday, January 10, 2027</strong></td></tr>
       <tr><th>Send to</th><td>Mitsuakira Production Co., Ltd., Logo Contest<br><a href="mailto:1huji2taka3yutei@3akira.com">1huji2taka3yutei@3akira.com</a></td></tr>
       <tr><th>Results</th><td>The winner will be contacted in advance and announced at the Grand Opening Party.</td></tr>
@@ -2732,6 +2827,81 @@
       <li>Submitted works will not be returned.</li>
       <li>Personal information will be used only for communication regarding this contest.</li>
     </ul>
+
+    <!-- 応募フォーム：送信すると GAS の submitLogoEntry が作品を保存し、受付メールを自動送信する -->
+    <div class="logo-form-wrap reveal" id="logoFormWrap">
+      <h3 class="logo-form-title">
+        <span class="ja-only">応募フォーム</span>
+        <span class="en-only">Application Form</span>
+      </h3>
+      <p class="logo-form-lead ja-only">このフォームから応募すると、作品が届いたことをお知らせするメールが自動で届きます。メールでの応募も引き続き受け付けています。</p>
+      <p class="logo-form-lead en-only">After you submit, a confirmation email will be sent to you automatically. Entries by email are also accepted.</p>
+
+      <form id="logoForm" novalidate>
+        <div class="form-message" id="logoFormMessage"></div>
+
+        <div class="form-group">
+          <label for="logoName"><span class="ja-only">氏名</span><span class="en-only">Name</span><span class="required">*</span></label>
+          <input type="text" id="logoName" required autocomplete="name">
+        </div>
+        <div class="logo-form-row">
+          <div class="form-group">
+            <label for="logoAge"><span class="ja-only">年齢</span><span class="en-only">Age</span><span class="required">*</span></label>
+            <input type="number" id="logoAge" required min="0" max="120" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="logoPhone"><span class="ja-only">電話番号</span><span class="en-only">Phone</span><span class="required">*</span></label>
+            <input type="tel" id="logoPhone" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="logoAddress"><span class="ja-only">住所</span><span class="en-only">Address</span><span class="required">*</span></label>
+          <input type="text" id="logoAddress" required autocomplete="street-address">
+        </div>
+        <div class="form-group">
+          <label for="logoEmail"><span class="ja-only">メールアドレス</span><span class="en-only">Email</span><span class="required">*</span></label>
+          <input type="email" id="logoEmail" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="logoConcept"><span class="ja-only">作品コンセプト</span><span class="en-only">Design Concept</span><span class="required">*</span></label>
+          <textarea id="logoConcept" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="logoFiles"><span class="ja-only">作品ファイル（PNG・JPG・PDF、3点まで、1ファイル10MBまで）</span><span class="en-only">Design files (PNG, JPG, or PDF; up to 3 files, 10 MB each)</span><span class="required">*</span></label>
+          <input type="file" id="logoFiles" required multiple accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf">
+          <ul class="logo-file-list" id="logoFileList"></ul>
+        </div>
+
+        <!-- ボット除け。人には見えないので空のまま送られる -->
+        <div class="logo-hp" aria-hidden="true">
+          <label for="logoWebsite">Website</label>
+          <input type="text" id="logoWebsite" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="logo-check" id="logoGuardianRow" hidden>
+          <input type="checkbox" id="logoGuardian">
+          <span class="ja-only">保護者の同意を得ています（18歳未満の方）</span>
+          <span class="en-only">I have my guardian's consent (under 18)</span>
+        </label>
+        <label class="logo-check">
+          <input type="checkbox" id="logoAgree">
+          <span class="ja-only">上記の応募要項と注意事項に同意します</span>
+          <span class="en-only">I agree to the rules and notes above</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary logo-submit" id="logoSubmit">
+          <span class="ja-only">この内容で応募する</span>
+          <span class="en-only">Submit Entry</span>
+        </button>
+      </form>
+
+      <div class="logo-form-done" id="logoFormDone" hidden>
+        <p class="logo-form-done-title ja-only">ご応募ありがとうございました。</p>
+        <p class="logo-form-done-title en-only">Thank you for your entry.</p>
+        <p class="ja-only">受付番号 <strong class="logo-entry-id"></strong><br>ご入力のメールアドレスに受付メールをお送りしました。届かない場合は迷惑メールフォルダをご確認ください。</p>
+        <p class="en-only">Entry number <strong class="logo-entry-id"></strong><br>A confirmation email has been sent. If you do not see it, please check your spam folder.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -3928,6 +4098,136 @@
     messageEl.textContent = message;
     messageEl.style.display = 'block';
   }
+
+  // ============ Logo Design Contest Entry ============
+  // 作品ファイルは base64 にして JSON で GAS へ送る（GAS は multipart を受け取れないため）。
+  // 上限は GAS 側（logo_contest.gs）と同じ値。サーバーでも同じ検査をする。
+  (function setupLogoForm() {
+    const form = document.getElementById('logoForm');
+    if (!form) return;
+
+    const DEADLINE = new Date('2027-01-10T23:59:59+09:00');
+    const MAX_FILES = 3;
+    const MAX_BYTES = 10 * 1024 * 1024;
+    const TYPES = ['image/png', 'image/jpeg', 'application/pdf'];
+    const ja = () => !document.body.classList.contains('lang-en');
+
+    if (new Date() > DEADLINE) {
+      document.getElementById('logoFormWrap').innerHTML =
+        '<p class="logo-form-done-title" style="color: var(--color-edo);">' +
+        '<span class="ja-only">ロゴデザインの募集は締め切りました。たくさんのご応募ありがとうございました。</span>' +
+        '<span class="en-only">The logo design contest is now closed. Thank you for your entries.</span></p>';
+      return;
+    }
+
+    const filesInput = document.getElementById('logoFiles');
+    const fileList = document.getElementById('logoFileList');
+    const ageInput = document.getElementById('logoAge');
+    const guardianRow = document.getElementById('logoGuardianRow');
+
+    ageInput.addEventListener('input', () => {
+      const age = parseInt(ageInput.value, 10);
+      guardianRow.hidden = !(age >= 0 && age < 18);
+    });
+
+    function fileProblem(f) {
+      if (!TYPES.includes(f.type)) return ja() ? 'PNG・JPG・PDF 以外は送れません' : 'Only PNG, JPG, or PDF';
+      if (f.size > MAX_BYTES) return ja() ? '10MBを超えています' : 'Over 10 MB';
+      return '';
+    }
+
+    filesInput.addEventListener('change', () => {
+      fileList.innerHTML = '';
+      Array.from(filesInput.files).forEach(f => {
+        const li = document.createElement('li');
+        const problem = fileProblem(f);
+        li.textContent = `${f.name}（${(f.size / 1024 / 1024).toFixed(1)}MB）${problem ? ' … ' + problem : ''}`;
+        if (problem) li.className = 'is-error';
+        fileList.appendChild(li);
+      });
+    });
+
+    function readAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = id => document.getElementById(id).value.trim();
+      const files = Array.from(filesInput.files);
+      const age = parseInt(val('logoAge'), 10);
+
+      let error = '';
+      if (!val('logoName') || !val('logoAddress') || !val('logoPhone') || !val('logoEmail') || !val('logoConcept') || isNaN(age)) {
+        error = ja() ? '未入力の項目があります。' : 'Please fill in all required fields.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('logoEmail'))) {
+        error = ja() ? 'メールアドレスの形式が正しくありません。' : 'Please enter a valid email address.';
+      } else if (!files.length) {
+        error = ja() ? '作品ファイルを添付してください。' : 'Please attach your design file.';
+      } else if (files.length > MAX_FILES) {
+        error = ja() ? '作品はお一人様3点までです。' : 'Up to 3 files per person.';
+      } else if (files.some(fileProblem)) {
+        error = ja() ? '送れないファイルがあります（形式またはサイズ）。' : 'Some files cannot be sent (type or size).';
+      } else if (age < 18 && !document.getElementById('logoGuardian').checked) {
+        error = ja() ? '18歳未満の方は、保護者の同意にチェックを入れてください。' : 'Applicants under 18 need a guardian\'s consent.';
+      } else if (!document.getElementById('logoAgree').checked) {
+        error = ja() ? '応募要項への同意にチェックを入れてください。' : 'Please agree to the rules.';
+      }
+      if (error) {
+        showMessage('logoFormMessage', 'error', error);
+        document.getElementById('logoFormMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const submitBtn = document.getElementById('logoSubmit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = ja() ? '送信中…（ファイルが大きいと1分ほどかかります）' : 'Sending... (large files may take a minute)';
+      document.getElementById('logoFormMessage').style.display = 'none';
+
+      try {
+        const payload = {
+          action: 'submitLogoEntry',
+          name: val('logoName'),
+          age: age,
+          address: val('logoAddress'),
+          phone: val('logoPhone'),
+          email: val('logoEmail'),
+          concept: val('logoConcept'),
+          guardianConsent: document.getElementById('logoGuardian').checked,
+          agree: true,
+          website: document.getElementById('logoWebsite').value,
+          files: await Promise.all(files.map(async f => ({ name: f.name, type: f.type, data: await readAsBase64(f) })))
+        };
+        const response = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const result = await response.json();
+
+        if (result.success) {
+          form.hidden = true;
+          const done = document.getElementById('logoFormDone');
+          done.querySelectorAll('.logo-entry-id').forEach(el => { el.textContent = result.entryId || ''; });
+          done.hidden = false;
+          document.getElementById('logoFormWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          showMessage('logoFormMessage', 'error', result.message || (ja() ? '送信に失敗しました。' : 'Submission failed.'));
+        }
+      } catch (err) {
+        console.error('Logo entry error:', err);
+        showMessage('logoFormMessage', 'error', ja()
+          ? '送信に失敗しました。時間をおいてもう一度お試しいただくか、メールでご応募ください。'
+          : 'Submission failed. Please try again later or apply by email.');
+      } finally {
+        if (!form.hidden) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span class="ja-only">この内容で応募する</span><span class="en-only">Submit Entry</span>';
+        }
+      }
+    });
+  })();
 
   // ============ Events Display and Application ============
 

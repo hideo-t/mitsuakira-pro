@@ -451,6 +451,7 @@
     <button class="active" onclick="showPanel('events')">イベント管理</button>
     <button onclick="showPanel('applications')">イベント申込</button>
     <button onclick="showPanel('supporters')">サポーター一覧</button>
+    <button onclick="showPanel('logo')">ロゴ応募</button>
     <button onclick="showPanel('settings')">基本情報設定</button>
   </nav>
 
@@ -725,6 +726,18 @@
     </div>
   </div>
 
+  <!-- Logo Contest Entries Panel -->
+  <div class="admin-panel" id="panelLogo">
+    <div class="panel-header">
+      <h3>ロゴデザイン公募 応募一覧</h3>
+      <a class="btn btn-secondary" id="logoFolderLink" href="#" target="_blank" rel="noopener" hidden>作品フォルダを開く</a>
+    </div>
+    <p style="font-size: 13px; color: #666; margin-bottom: 16px;">締め切り：2027年1月10日必着。作品はスクリプトの持ち主（hideo@3akira.com）の Google ドライブに保存され、管理者マスタの全員が閲覧できます。</p>
+    <div class="event-list" id="logoEntryList">
+      <div class="no-events">応募を読み込み中...</div>
+    </div>
+  </div>
+
   <!-- Settings Panel -->
   <div class="admin-panel" id="panelSettings">
     <div class="panel-header">
@@ -827,6 +840,8 @@
       initApplicationsPanel();
     } else if (panelName === 'settings') {
       loadSettings();
+    } else if (panelName === 'logo') {
+      loadLogoEntries();
     }
   }
 
@@ -1197,6 +1212,51 @@
         </div>
       </div>
     `).join('');
+  }
+
+  // ===== ロゴ公募の応募一覧 ※ GAS: logo_contest.gs =====
+  async function loadLogoEntries() {
+    const listEl = document.getElementById('logoEntryList');
+    listEl.innerHTML = '<div class="no-events">読み込み中...</div>';
+    const session = JSON.parse(localStorage.getItem('adminSession') || '{}');
+    if (!session.email || !session.password) {
+      listEl.innerHTML = '<div class="no-events">ログインしてください</div>';
+      return;
+    }
+    const esc = v => String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    try {
+      const url = `${GAS_URL}?action=getLogoEntries&email=${encodeURIComponent(session.email)}&password=${encodeURIComponent(session.password)}`;
+      const data = await (await fetch(url, { redirect: 'follow' })).json();
+      if (!data.success) {
+        listEl.innerHTML = `<div class="no-events">読み込みに失敗しました（${esc(data.message)}）</div>`;
+        return;
+      }
+      const entries = data.entries || [];
+      const folder = entries.find(en => en.folder_url);
+      const folderLink = document.getElementById('logoFolderLink');
+      if (folder) { folderLink.href = folder.folder_url; folderLink.hidden = false; }
+      if (!entries.length) {
+        listEl.innerHTML = '<div class="no-events">まだ応募はありません</div>';
+        return;
+      }
+      const totalFiles = entries.reduce((n, en) => n + (Number(en.file_count) || 0), 0);
+      listEl.innerHTML = `<p style="margin-bottom: 12px; font-weight: 600;">応募 ${entries.length}件／作品 ${totalFiles}点</p>` +
+        entries.map(en => `
+          <div class="event-item">
+            <div class="event-info">
+              <span class="event-id">${esc(en.entry_id)} ・ ${esc(en.submitted_at)}</span>
+              <h4>${esc(en.name)}（${esc(en.age)}歳）${en.guardian_consent ? ' ・ 保護者同意あり' : ''}</h4>
+              <p>${esc(en.email)} ／ ${esc(en.phone)} ／ ${esc(en.address)}</p>
+              <p style="white-space: pre-wrap; margin-top: 6px;">${esc(en.concept)}</p>
+              <p style="margin-top: 6px;">${(en.file_urls || []).map((u, i) =>
+                `<a href="${esc(u)}" target="_blank" rel="noopener">作品${i + 1}</a>`).join('　')}</p>
+            </div>
+          </div>`).join('');
+    } catch (error) {
+      console.error('loadLogoEntries error:', error);
+      listEl.innerHTML = '<div class="no-events">読み込みに失敗しました</div>';
+    }
   }
 
   async function loadSupporters() {

@@ -387,6 +387,11 @@ function doPost(e) {
         result = broadcastAnnouncement(data);
         break;
 
+      // ロゴデザイン公募の応募 ※ logo_contest.gs
+      case 'submitLogoEntry':
+        result = submitLogoEntry(data);
+        break;
+
       default:
         throw new Error('Invalid action: ' + data.action);
     }
@@ -665,6 +670,18 @@ function doGet(e) {
     const members = getMembers();
     return ContentService
       .createTextOutput(JSON.stringify({ success: true, members: members }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 管理者用：ロゴ公募の応募一覧 ※ logo_contest.gs
+  if (action === 'getLogoEntries') {
+    if (!verifyAdmin(e.parameter.email, e.parameter.password)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ success: false, message: 'Unauthorized' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService
+      .createTextOutput(JSON.stringify({ success: true, entries: getLogoEntries() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 

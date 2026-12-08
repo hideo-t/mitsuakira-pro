@@ -56,6 +56,14 @@ const SETTINGS_DEFINITION = [
   },
   {
     group: '通知先',
+    key: 'notify_logo_to',
+    label: 'ロゴ公募に応募があったときの通知先',
+    type: 'email_list',
+    default: '',
+    note: '空にすると「公演の申し込みが入ったときの通知先」に送ります。'
+  },
+  {
+    group: '通知先',
     key: 'notify_enabled',
     label: '通知メールを送る',
     type: 'bool',
@@ -445,7 +453,8 @@ function notifyAdmins_(kind, subject, body) {
     const keyOf = {
       reservation: 'notify_reservation_to',
       member: 'notify_member_to',
-      error: 'notify_error_to'
+      error: 'notify_error_to',
+      logo: 'notify_logo_to'
     };
     const settingKey = keyOf[kind];
     if (!settingKey) return false;
