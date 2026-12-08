@@ -561,3 +561,60 @@ function checkSenderAliases() {
   console.log(address + ' は' + (aliases.map(function (a) { return String(a).toLowerCase(); })
     .indexOf(address.toLowerCase()) !== -1 ? '使えます' : '使えません'));
 }
+
+/**
+ * GASエディタで実行すると、LINE 連携の状態をログに出す。
+ *  - トークンが設定され、LINE が受け付けるか（公式アカウント名が取れるか）
+ *  - LINE 側の Webhook の送り先が、このプロジェクトの公開URLになっているか
+ *  - その送り先に LINE からテスト送信が届くか
+ */
+function checkLineStatus() {
+  if (!LINE_CHANNEL_ACCESS_TOKEN) {
+    console.log('NG: スクリプトプロパティに LINE_CHANNEL_ACCESS_TOKEN がありません');
+    return;
+  }
+  const headers = { Authorization: 'Bearer ' + LINE_CHANNEL_ACCESS_TOKEN };
+  const get = function (path) {
+    const res = UrlFetchApp.fetch('https://api.line.me' + path, { headers: headers, muteHttpExceptions: true });
+    return { code: res.getResponseCode(), body: JSON.parse(res.getContentText() || '{}') };
+  };
+
+  const info = get('/v2/bot/info');
+  if (info.code !== 200) {
+    console.log('NG: トークンが LINE に拒否されました（' + info.code + '）: ' + JSON.stringify(info.body));
+    return;
+  }
+  console.log('OK: トークン有効。公式アカウント: ' + info.body.displayName + '（' + info.body.basicId + '）');
+
+  const ep = get('/v2/bot/channel/webhook/endpoint');
+  const mine = WEBAPP_URL;
+  console.log('LINE 側の Webhook 送り先: ' + ep.body.endpoint + '（利用: ' + (ep.body.active ? 'オン' : 'オフ') + '）');
+  console.log('このプロジェクトの公開URL: ' + mine);
+  const deploymentOf = function (u) { const m = String(u || '').match(/\/macros\/s\/([^/]+)\//); return m ? m[1] : ''; };
+  console.log(deploymentOf(ep.body.endpoint) === deploymentOf(mine)
+    ? 'OK: Webhook はこのプロジェクトに届きます'
+    : '注意: Webhook は別のURL（旧プロジェクトなど）に届いています');
+
+  const test = UrlFetchApp.fetch('https://api.line.me/v2/bot/channel/webhook/test', {
+    method: 'post', contentType: 'application/json', headers: headers,
+    payload: JSON.stringify({}), muteHttpExceptions: true
+  });
+  console.log('Webhook のテスト送信: ' + test.getContentText());
+}
+
+/**
+ * GASエディタで1回実行すると、LINE の Webhook の送り先をこのプロジェクトの公開URLに切り替える。
+ * （LINE Developers の画面で Webhook URL を書き換えるのと同じこと）
+ */
+function setLineWebhookToThisProject() {
+  const res = UrlFetchApp.fetch('https://api.line.me/v2/bot/channel/webhook/endpoint', {
+    method: 'put', contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + LINE_CHANNEL_ACCESS_TOKEN },
+    payload: JSON.stringify({ endpoint: WEBAPP_URL }),
+    muteHttpExceptions: true
+  });
+  console.log(res.getResponseCode() === 200
+    ? 'OK: LINE の Webhook を ' + WEBAPP_URL + ' に切り替えました'
+    : 'NG（' + res.getResponseCode() + '）: ' + res.getContentText());
+  checkLineStatus();
+}

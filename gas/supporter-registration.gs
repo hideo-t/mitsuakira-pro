@@ -10,6 +10,12 @@
 
 // ===== 設定 =====
 const SPREADSHEET_ID = '1g4YHWYDamiUDf1ko4vyQ_l2-VOWfGgj3Wm1COes52l4';
+
+// メール内の確認リンクに使う公開URL（index.html / admin.html の GAS_URL と同じデプロイ）。
+// ScriptApp.getService().getUrl() は Workspace 所有のプロジェクトだと
+// /a/3akira.com/… や /dev の URL を返すことがあり、お客様がリンクを開くと
+// Google のログインを求められるため、固定で持つ。デプロイを作り直したらここも変える。
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx1zSX6PsyX_s1qTj76bOReCQMVcZvZdj5mbX85PkgtFZIdsh-ZAx3nvGFmCdsq3pi8/exec';
 const SITE_URL = 'https://hideo-t.github.io/mitsuakira-pro';
 const LINE_URL = 'https://lin.ee/zMR1NuAF';
 
@@ -1291,7 +1297,7 @@ function sendVerificationEmail(data) {
 // ===== Step2確認メール送信 =====
 function sendStep2VerificationEmail(info) {
   // サーバー(verifyEmail)を経由させる。ここでトークン検証→email_verified→Step3フォームへ転送。
-  const gasUrl = ScriptApp.getService().getUrl();
+  const gasUrl = WEBAPP_URL;
   const verifyUrl = `${gasUrl}?action=verifyEmail&token=${encodeURIComponent(info.token)}&email=${encodeURIComponent(info.email)}`;
 
   const subject = '【三晶プロダクション】メール認証のお願い';
@@ -1952,7 +1958,7 @@ function sendReservationConfirmationEmail(info) {
     throw new Error('Invalid email info');
   }
 
-  const gasUrl = ScriptApp.getService().getUrl();
+  const gasUrl = WEBAPP_URL;
   const confirmUrl = `${gasUrl}?action=confirmReservation&token=${info.token}`;
 
   const subject = '【三晶プロダクション】お申し込み確認';
@@ -2039,7 +2045,7 @@ ${mailSignature_()}
 }
 
 function sendMemberConfirmationEmail(info) {
-  const gasUrl = ScriptApp.getService().getUrl();
+  const gasUrl = WEBAPP_URL;
   const confirmUrl = `${gasUrl}?action=confirmMember&token=${info.token}`;
 
   const subject = '【三晶プロダクション】サポーター登録確認';
