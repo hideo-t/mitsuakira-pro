@@ -5,12 +5,12 @@
   "description": "三晶プロダクション 公式サイト。静的HTMLとGoogle Apps Scriptで動く。",
   "scripts": {
     "test": "node --test tests/event-archive.test.cjs",
-    "gas:login": "clasp login",
-    "gas:pull": "clasp pull",
-    "gas:push": "clasp push -f",
+    "gas:login": "clasp login --user akira",
+    "gas:pull": "clasp --user akira pull",
+    "gas:push": "clasp --user akira push -f",
     "gas:deploy": "node scripts/gas-deploy.mjs",
-    "gas:deployments": "clasp deployments",
-    "gas:open": "clasp open-script",
+    "gas:deployments": "clasp --user akira deployments",
+    "gas:open": "clasp --user akira open-script",
     "serve": "python -m http.server 8000"
   },
   "repository": {

@@ -13,6 +13,27 @@ npm run gas:deploy
 
 ---
 
+## GAS の持ち主と送信元（2026-12-08 移行）
+
+| | |
+|---|---|
+| 現行プロジェクト（`hideo@3akira.com` 所有） | `1WBSyD1-ZOsrBGbosBQwy5I8yw3I2abzmzmzi5FfY14S74t1SzLlu5wvp` |
+| 現行デプロイ（`GAS_URL`） | `AKfycbx1zSX6PsyX_s1qTj76bOReCQMVcZvZdj5mbX85PkgtFZIdsh-ZAx3nvGFmCdsq3pi8` |
+| 旧プロジェクト（`hdxrope@gmail.com` 所有・切り戻し用） | `1SzGWOn9QqrTvLclsRylV5xIR-6v2BTXRr2iGu5WyHFSCnKkfiag8zwNo` |
+| 旧デプロイ | `AKfycbxsCWJtHZ7SqTCfaKXP8qCrqvHocIfLiCb70sJM_r2BkVlLBaZkgsGuC6pXvbV2rUL8TA` |
+| スプレッドシート（`hdxrope@gmail.com` 所有、`hideo@` に編集共有） | `1g4YHWYDamiUDf1ko4vyQ_l2-VOWfGgj3Wm1COes52l4` |
+
+- clasp は名前付きログイン **`akira`**（= `hideo@3akira.com`）を使う。`.clasp.json` の
+  `claspUser` と `package.json` の `gas:*` に組み込み済み。既定ログインは個人 Gmail なので使わない。
+- 自動メールの差出人は `1huji2taka3yutei@3akira.com`。`hideo@` の Gmail「他のアドレスとして送信」に
+  登録し、**確認（accepted）が済んでいる**ことが前提。未確認の間は `hideo@` から
+  「三晶プロダクション」名義で送る（返信先は事務所アドレス）。状態は GAS エディタで
+  `checkSenderAliases` を実行すると分かる。
+- 送信は Gmail API（拡張サービス Gmail）経由。`GmailApp` の `from` は確認済みでも拒否されるため。
+- 切り戻しは、`index.html` / `admin.html` の `GAS_URL` を旧デプロイに戻して push するだけ。
+
+---
+
 ## 最初の1回だけ
 
 ### 1. 依存パッケージを入れる

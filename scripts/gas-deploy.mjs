@@ -30,8 +30,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // ラッパー経由にすると Windows で必ず失敗する。
 const CLASP_JS = join(ROOT, 'node_modules', '@google', 'clasp', 'build', 'src', 'index.js');
 
+// GAS の持ち主（hideo@3akira.com）は clasp の名前付きログイン「akira」に入っている。
+// .clasp.json の claspUser で指定し、既定ログイン（個人の Gmail）で送ってしまわないようにする。
+const CLASP_USER = (() => {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, '.clasp.json'), 'utf8')).claspUser || '';
+  } catch { return ''; }
+})();
+
 function clasp(args) {
-  execFileSync(process.execPath, [CLASP_JS, ...args], { cwd: ROOT, stdio: 'inherit' });
+  const userArgs = CLASP_USER ? ['--user', CLASP_USER] : [];
+  execFileSync(process.execPath, [CLASP_JS, ...userArgs, ...args], { cwd: ROOT, stdio: 'inherit' });
 }
 
 function die(message, hint) {
@@ -123,7 +132,7 @@ step(4, 'コードを GAS へ送信（clasp push）');
 try {
   clasp(['push', '-f']);
 } catch {
-  die('push に失敗しました。', 'ログインが切れている場合は npm run gas:login を実行してください。');
+  die('push に失敗しました。', 'ログインが切れている場合は npm run gas:login を実行し、hideo@3akira.com で承認してください。');
 }
 
 // ---------- 5. デプロイ差し替え ----------

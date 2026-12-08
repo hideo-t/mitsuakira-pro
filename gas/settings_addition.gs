@@ -279,8 +279,8 @@ function saveSettings(data) {
 /**
  * 顧客向けの差出人名・返信先・(使えるなら)送信元アドレス。
  * スクリプト所有者の個人アドレスが表に出ないよう、すべての送信でこれを使う。
- * from は Gmail の「他のアドレスからメールを送信」に登録済みのときだけ付ける
- * （未登録のアドレスを from に指定すると送信自体が失敗するため）。
+ * from は Gmail の「他のアドレスとして送信」に登録・確認済みであることが前提。
+ * 送信は sendWithSenderFallback_（Gmail API、だめなら所有者アドレス）が受け持つ。
  */
 function officialEmail_() {
   return getSetting_('contact_email', OFFICIAL_EMAIL);
@@ -288,17 +288,88 @@ function officialEmail_() {
 
 function mailSenderOptions_() {
   const address = officialEmail_();
-  const options = {
+  return {
     name: getSetting_('org_name', '三晶プロダクション'),
-    replyTo: address
+    replyTo: address,
+    from: address
   };
-  try {
-    const aliases = GmailApp.getAliases().map(function (a) { return String(a).toLowerCase(); });
-    if (aliases.indexOf(address.toLowerCase()) !== -1) options.from = address;
-  } catch (e) {
-    console.error('getAliases error:', e);
+}
+
+/**
+ * 事務所アドレスを差出人にして送る。
+ *
+ * GmailApp の from は GmailApp.getAliases() に出るアドレスしか受け付けず、
+ * Gmail で「他のアドレスとして送信」に確認済みでも「無効な引数」で拒否されることがある。
+ * そこで Gmail API（拡張サービス Gmail）で MIME を組み立てて送る。Gmail API は
+ * 確認済み（accepted）の送信元なら From に使える。
+ * 確認待ち（pending）の送信元を Gmail API に渡すと、エラーにならず差出人が
+ * 所有者の名前とアドレス（hideo takahashi）に黙って置き換わる。そのため事前に状態を見て、
+ * accepted でなければ GmailApp で「三晶プロダクション」名義のまま所有者アドレスから送る。
+ */
+function sendWithSenderFallback_(to, subject, body, options) {
+  if (options.from && isSendAsAccepted_(options.from)) {
+    try {
+      sendViaGmailApi_(to, subject, body, options);
+      return;
+    } catch (e) {
+      console.warn('送信元 ' + options.from + ' で送れなかったため、スクリプト所有者のアドレスで送り直します: ' + e);
+    }
   }
-  return options;
+  const retry = Object.assign({}, options);
+  delete retry.from;
+  GmailApp.sendEmail(to, subject, body, retry);
+}
+
+/**
+ * 送信元が Gmail で確認済み（accepted）か。結果は10分キャッシュする
+ * （一斉配信で1通ごとに API を叩かないため）。
+ */
+function isSendAsAccepted_(address) {
+  const cache = CacheService.getScriptCache();
+  const key = 'sendas_ok_' + address.toLowerCase();
+  const cached = cache.get(key);
+  if (cached !== null) return cached === '1';
+
+  let ok = false;
+  try {
+    ok = Gmail.Users.Settings.SendAs.get('me', address).verificationStatus === 'accepted';
+  } catch (e) {
+    console.warn('送信元 ' + address + ' の確認状態を取得できませんでした: ' + e);
+  }
+  if (!ok) {
+    console.warn('送信元 ' + address + ' が Gmail で未確認のため、スクリプト所有者のアドレスから「' +
+      getSetting_('org_name', '三晶プロダクション') + '」名義で送ります');
+  }
+  cache.put(key, ok ? '1' : '0', 600);
+  return ok;
+}
+
+function encodeMimeHeader_(text) {
+  return '=?UTF-8?B?' + Utilities.base64Encode(String(text), Utilities.Charset.UTF_8) + '?=';
+}
+
+function sendViaGmailApi_(to, subject, body, options) {
+  const from = options.name
+    ? encodeMimeHeader_(options.name) + ' <' + options.from + '>'
+    : options.from;
+  const headers = [
+    'From: ' + from,
+    'To: ' + to
+  ];
+  if (options.cc) headers.push('Cc: ' + options.cc);
+  if (options.bcc) headers.push('Bcc: ' + options.bcc);
+  if (options.replyTo) headers.push('Reply-To: ' + options.replyTo);
+  headers.push(
+    'Subject: ' + encodeMimeHeader_(subject),
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64'
+  );
+  // 本文の base64 は 76 文字ごとに改行する（RFC 2045）
+  const CRLF = String.fromCharCode(13, 10);
+  const encodedBody = Utilities.base64Encode(String(body), Utilities.Charset.UTF_8).replace(/(.{76})/g, "$1" + CRLF);
+  const mime = headers.join(CRLF) + CRLF + CRLF + encodedBody;
+  Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(mime, Utilities.Charset.UTF_8) }, 'me');
 }
 
 /**
@@ -306,7 +377,7 @@ function mailSenderOptions_() {
  */
 function sendOfficialMail_(to, subject, body, extra) {
   const options = Object.assign(mailSenderOptions_(), extra || {});
-  GmailApp.sendEmail(to, subject, body, options);
+  sendWithSenderFallback_(to, subject, body, options);
 }
 
 // ===== 顧客向けメールへの差し込み =====
@@ -384,10 +455,12 @@ function notifyAdmins_(kind, subject, body) {
 
     const orgName = settings.org_name || '三晶プロダクション';
 
-    GmailApp.sendEmail(
+    // 管理者向け通知も、お客様向けと同じ送信元（事務所アドレス）から出す
+    sendWithSenderFallback_(
       recipients.join(','),
       '【' + orgName + '】' + subject,
-      body
+      body,
+      mailSenderOptions_()
     );
     return true;
   } catch (e) {
@@ -462,4 +535,20 @@ function testNotificationRecipients() {
   const message = result.join('\n');
   console.log(message);
   return message;
+}
+
+/**
+ * GASエディタで実行すると、GmailApp が送信元として使えるアドレスの一覧をログに出す。
+ * 事務所アドレスがここに無いと、from を指定しても「無効な引数」で送れない。
+ */
+function checkSenderAliases() {
+  const sendAs = Gmail.Users.Settings.SendAs.list('me').sendAs || [];
+  sendAs.forEach(function (a) {
+    console.log('Gmail API 送信元: ' + a.sendAsEmail + '（確認状態: ' + (a.verificationStatus || '本人') + '）');
+  });
+  const aliases = GmailApp.getAliases();
+  const address = officialEmail_();
+  console.log('送信元に使えるアドレス: ' + (aliases.length ? aliases.join(', ') : '（なし）'));
+  console.log(address + ' は' + (aliases.map(function (a) { return String(a).toLowerCase(); })
+    .indexOf(address.toLowerCase()) !== -1 ? '使えます' : '使えません'));
 }
