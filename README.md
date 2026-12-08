@@ -32,6 +32,23 @@ images/         写真素材
 - **デザイン**：和モダン（緋色 / 江戸紺 / 生成り）、明朝体ベース
 - **対応端末**：レスポンシブ（PC・タブレット・スマートフォン）
 
+## アカウントと所有者（2026-12-08 時点）
+
+**2つの Google アカウントに分かれている。意図したもので、このままで運用する。**
+
+| もの | 所有者 | 備考 |
+|---|---|---|
+| GAS プロジェクト（サイトの裏側・メール送信・LINE Webhook） | **hideo@3akira.com** | ID `1WBSyD1-ZOsrBGbosBQwy5I8yw3I2abzmzmzi5FfY14S74t1SzLlu5wvp`。clasp は `--user akira` |
+| ロゴ応募作品のドライブフォルダ | **hideo@3akira.com** | 管理者マスタの全員に閲覧共有 |
+| スプレッドシート「三晶サポーター」（events / reservations / members / logo_entries / settings / 管理者マスタ ほか） | **hdxrope@gmail.com** | `hideo@3akira.com` に編集者で共有。**この共有を外すとサイトが止まる** |
+| 旧 GAS プロジェクト（切り戻し用、未使用） | hdxrope@gmail.com | ID `1SzGWOn9QqrTvLclsRylV5xIR-6v2BTXRr2iGu5WyHFSCnKkfiag8zwNo` |
+| GitHub リポジトリ・GitHub Pages | hideo-t | |
+
+- 自動メールは **hideo@3akira.com から「三晶プロダクション」名義**で送られ、返信先は `1huji2taka3yutei@3akira.com`。
+  hideo@ の受信箱には届かない（通知先は 1huji@ と hdxrope@）。
+- `1huji2taka3yutei@` を差出人にする設定は Gmail 側の確認が pending のまま。確認が済めば自動で切り替わる。
+- 詳細・切り戻し手順は [docs/GAS_DEPLOY.md](docs/GAS_DEPLOY.md)。
+
 ## ローカル確認
 
 ```bash
